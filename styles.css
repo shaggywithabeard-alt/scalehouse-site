@@ -353,7 +353,7 @@ section.block h2 {
   grid-template-columns: 1.2fr 1fr;
   gap: 30px;
 }
-.contact-box h2 { color: #FFFFFF; margin-top: 0; }
+section.block .contact-box h2 { color: #FFFFFF; margin-top: 0; }
 .contact-box p { color: #D7E4F7; }
 .contact-list { list-style: none; margin: 0; padding: 0; }
 .contact-list li { margin-bottom: 16px; }
@@ -402,6 +402,14 @@ section.block h2 {
 /* Hero skyline layer */
 .hero { position: relative; overflow: hidden; }
 .hero .wrap { position: relative; z-index: 1; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('assets/photo-audience.jpg') center / cover no-repeat;
+  opacity: 0.20;
+  pointer-events: none;
+}
 .hero::after {
   content: "";
   position: absolute;
