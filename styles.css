@@ -318,9 +318,34 @@ section.block h2 {
 .about-facts ul { margin: 0; padding-left: 18px; color: var(--muted); }
 .about-facts li { margin-bottom: 8px; }
 
+/* Photo bands (public stock photos with a navy treatment, same look as the ad creatives) */
+.photo-band {
+  margin: 0 0 34px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  line-height: 0;
+}
+.photo-band img {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+}
+.photo-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(22, 28, 63, 0.10), rgba(22, 28, 63, 0.32));
+  pointer-events: none;
+}
+@media (max-width: 860px) {
+  .photo-band img { height: 220px; }
+}
+
 /* Contact */
 .contact-box {
-  background: var(--navy);
+  background: linear-gradient(rgba(16, 20, 46, 0.90), rgba(16, 20, 46, 0.94)), url('assets/photo-phone.jpg') center / cover no-repeat, var(--navy);
   color: #FFFFFF;
   border-radius: var(--radius);
   padding: 40px 36px;
