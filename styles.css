@@ -406,7 +406,7 @@ section.block .contact-box h2 { color: #FFFFFF; margin-top: 0; }
   content: "";
   position: absolute;
   inset: 0;
-  background: url('assets/photo-audience.jpg') center / cover no-repeat;
+  background: url('assets/photo-hero-tablet.jpg') center / cover no-repeat;
   opacity: 0.20;
   pointer-events: none;
 }
