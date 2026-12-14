@@ -345,7 +345,7 @@ section.block h2 {
 
 /* Contact */
 .contact-box {
-  background: linear-gradient(rgba(16, 20, 46, 0.90), rgba(16, 20, 46, 0.94)), url('assets/photo-phone.jpg') center / cover no-repeat, var(--navy);
+  background: linear-gradient(rgba(16, 20, 46, 0.76), rgba(16, 20, 46, 0.85)), url('assets/photo-phone.jpg') center / cover no-repeat, var(--navy);
   color: #FFFFFF;
   border-radius: var(--radius);
   padding: 40px 36px;
@@ -551,3 +551,13 @@ section.client.flip .client-visual { order: 2; }
 .price-inquiry { font-size: 1.2rem; font-weight: 700; color: var(--blue-dark); }
 .btn-ghost { background: transparent; border: 1.5px solid rgba(255,255,255,.55); color: #fff; }
 .btn-ghost:hover { border-color: #fff; }
+
+/* Audience view tabs */
+.view-tabs { background: var(--navy-deep); }
+.view-tabs-inner { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 20px; flex-wrap: wrap; }
+.view-tabs-label { color: #9CC8F5; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+.view-tab { font: inherit; font-weight: 600; font-size: 0.95rem; padding: 9px 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: transparent; color: #D7E4F7; cursor: pointer; }
+.view-tab.is-active { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+body[data-view="art"] .view-biz { display: none !important; }
+body[data-view="biz"] .view-art { display: none !important; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }

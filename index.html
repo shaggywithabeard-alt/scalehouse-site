@@ -101,7 +101,7 @@
 }
 </script>
 </head>
-<body>
+<body data-view="biz">
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -117,20 +117,42 @@
       <a href="#packages">Packages</a>
       <a href="#how">How It Works</a>
       <a href="#work">Work</a>
-      <a href="#creators">For Creators</a>
+      <a href="#services" data-setview="art">For Artists &amp; Creators</a>
       <a href="#about">About</a>
       <a class="nav-cta" href="https://calendly.com/scalehousesocial/scalehouse-intro-call" target="_blank" rel="noopener">Book a Call</a>
     </nav>
   </div>
 </header>
 
+<div class="view-tabs">
+  <div class="wrap view-tabs-inner">
+    <span class="view-tabs-label">I am here for</span>
+    <button type="button" class="view-tab is-active" data-setview="biz">Businesses &amp; Brands</button>
+    <button type="button" class="view-tab" data-setview="art">Artists &amp; Creators</button>
+  </div>
+</div>
+
 <main id="top">
 
   <!-- Hero -->
-  <div class="hero">
+  <div class="hero view-biz">
     <div class="wrap">
       <h1>Short-form video/photo that puts your brand or business in front of the right crowd, every week.</h1>
       <p class="lede">We plan, shoot, and edit a steady run of video/photo content for your pages each month, and we can run the pages and the ads too. One monthly package, no guesswork about what gets posted or when.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://calendly.com/scalehousesocial/scalehouse-intro-call" target="_blank" rel="noopener">Book a free intro call</a>
+        <a class="btn btn-ghost" href="mailto:jacob@scalehousesocial.com">Or start with an email</a>
+        <a class="btn btn-ghost" href="#packages">See the packages</a>
+      </div>
+      <p class="hero-note">Based in Memphis, Tennessee. Pricing is by inquiry, book a free intro call and we will talk through it.</p>
+    </div>
+  </div>
+
+  <!-- Hero: Artists & Creators -->
+  <div class="hero view-art">
+    <div class="wrap">
+      <h1>Your page is your brand. We run it like one.</h1>
+      <p class="lede">We plan, shoot, and edit content around your releases, shows, and moments, and we can run your pages day to day too. One monthly package, so your audience hears from you every week without you living on your phone.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://calendly.com/scalehousesocial/scalehouse-intro-call" target="_blank" rel="noopener">Book a free intro call</a>
         <a class="btn btn-ghost" href="mailto:jacob@scalehousesocial.com">Or start with an email</a>
@@ -182,6 +204,7 @@
     <div class="wrap">
       <p class="section-kicker">Services</p>
       <h2>What we do</h2>
+      <div class="view-biz">
       <p class="section-intro">Three services that work together or stand on their own. Most clients start with a content package and add page management once the content is rolling.</p>
       <figure class="photo-band">
         <img src="assets/photo-shoot-day.jpg" alt="Filming a content shoot at a client's business">
@@ -218,6 +241,45 @@
           </ul>
         </article>
       </div>
+      </div>
+      <div class="view-art">
+      <p class="section-intro">Built for artists, rappers, and creators who would rather make the music and the moments than spend the week planning posts. Content and management, run on the same monthly rhythm.</p>
+      <figure class="photo-band">
+        <img src="assets/photo-shoot-day.jpg" alt="Filming a content shoot at a client's business">
+      </figure>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Content Around Your Releases</h3>
+          <p>Short-form video/photo planned around your drops, shows, and moments, so your page stays loud between releases too.</p>
+          <ul>
+            <li>Batched shoot days planned around your schedule</li>
+            <li>Clips cut for TikTok, Reels, and Shorts</li>
+            <li>Performance clips, skits, and behind-the-scenes formats</li>
+            <li>Delivered ready to post, on a set monthly rhythm</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Page Management &amp; Upkeep</h3>
+          <p>The day-to-day running of your pages, so the audience hears from you even on the days you are in the studio.</p>
+          <ul>
+            <li>Posting of your content on the package rhythm</li>
+            <li>Booking and feature inquiries in your DMs routed to you fast</li>
+            <li>Comments and community kept moving</li>
+            <li>Stories and profile upkeep, with a simple monthly recap</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Artist Management</h3>
+          <p>More than posts. As your page grows, we help you run the business side of being an artist.</p>
+          <ul>
+            <li>Release and show rollout planning</li>
+            <li>Brand deal and booking inquiries organized and answered</li>
+            <li>A monthly recap of what grew and what is next</li>
+            <li>Run by a working creator who posts his own content every day</li>
+          </ul>
+        </article>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -226,6 +288,7 @@
     <div class="wrap">
       <p class="section-kicker">Packages</p>
       <h2>Content packages</h2>
+      <div class="view-biz">
       <p class="section-intro">Pick the volume that fits. Every package runs on batched shoot days planned a month ahead, and every video comes finished: shot, edited, and captioned, delivered ready to post.</p>
       <div class="grid-3">
         <article class="tier">
@@ -296,6 +359,79 @@
           </ul>
         </article>
       </div>
+      </div>
+      <div class="view-art">
+      <p class="section-intro">Pick the volume that fits. Every package runs on batched shoot days planned around your releases and shows, and every video comes finished: shot, edited, and captioned, delivered ready to post.</p>
+      <div class="grid-3">
+        <article class="tier">
+          <p class="tier-name">Essential</p>
+          <div class="price price-inquiry">Pricing by inquiry</div>
+          <p class="per">12 videos a month &middot; 3 per week</p>
+          <ul>
+            <li>12 videos per month</li>
+            <li>2 batched shoot days per month</li>
+            <li>Shoot, edit, and captions included</li>
+            <li>Set monthly rhythm, planned ahead</li>
+          </ul>
+          <a class="btn btn-outline" href="https://calendly.com/scalehousesocial/scalehouse-intro-call" target="_blank" rel="noopener">Book a call about Essential</a>
+        </article>
+        <article class="tier featured">
+          <span class="tier-tag">Most popular</span>
+          <p class="tier-name">Growth</p>
+          <div class="price price-inquiry">Pricing by inquiry</div>
+          <p class="per">16 videos a month &middot; 4 per week</p>
+          <ul>
+            <li>16 videos per month</li>
+            <li>3 batched shoot days per month</li>
+            <li>Shoot, edit, and captions included</li>
+            <li>Priority on releases and shows</li>
+          </ul>
+          <a class="btn btn-primary" href="https://calendly.com/scalehousesocial/scalehouse-intro-call" target="_blank" rel="noopener">Book a call about Growth</a>
+        </article>
+        <article class="tier">
+          <p class="tier-name">Headliner</p>
+          <div class="price price-inquiry">Pricing by inquiry</div>
+          <p class="per">20 videos a month &middot; 5 per week</p>
+          <ul>
+            <li>20 videos per month</li>
+            <li>4 batched shoot days per month</li>
+            <li>Shoot, edit, and captions included</li>
+            <li>First priority on album rollouts and big shows</li>
+          </ul>
+          <a class="btn btn-outline" href="https://calendly.com/scalehousesocial/scalehouse-intro-call" target="_blank" rel="noopener">Book a call about Headliner</a>
+        </article>
+      </div>
+
+      <div class="included-note">
+        <strong>Included in every package:</strong> batched shoot days, shooting, editing, and captions on every video, one light revision per video, and a set monthly rhythm planned ahead with you. Posting and page upkeep are covered by the management add-on below.
+      </div>
+
+      <div class="addons">
+        <article class="addon">
+          <h3>Page Management &amp; Upkeep</h3>
+          <p class="addon-price">Add-on<span> &middot; priced on your intro call, lower when bundled with a package</span></p>
+          <p>We run the pages day to day so nothing sits still between posts.</p>
+          <ul>
+            <li>Posting of your package content on the package rhythm</li>
+            <li>Booking and feature inquiries in your DMs routed to you fast</li>
+            <li>Comments and community answered and kept moving</li>
+            <li>Stories and profile upkeep: links, highlights, and show info kept current</li>
+            <li>Regular check-ins, with a simple monthly recap</li>
+          </ul>
+        </article>
+        <article class="addon">
+          <h3>Release &amp; Show Promotion</h3>
+          <p class="addon-price">Add-on<span> &middot; priced on your intro call</span></p>
+          <p>When a drop or a show deserves a push, we build and manage the campaign.</p>
+          <ul>
+            <li>Standalone campaign builds in Meta Ads Manager</li>
+            <li>Release, show, and ticket campaigns</li>
+            <li>Boosted posts on your best-performing content</li>
+            <li>The ad budget itself is set and funded by you</li>
+          </ul>
+        </article>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -304,6 +440,7 @@
     <div class="wrap">
       <p class="section-kicker">Process</p>
       <h2>How it works</h2>
+      <div class="view-biz">
       <p class="section-intro">A simple monthly rhythm. You know what is being shot, when it lands, and what it costs before the month starts.</p>
       <figure class="photo-band">
         <img src="assets/photo-counter.jpg" alt="A customer being handed their purchase at a Memphis business counter">
@@ -324,6 +461,30 @@
           <h3>Posted and managed</h3>
           <p>With the management add-on, we post the video/photo content on the package rhythm and run the pages day to day. Either way, the month is planned in advance and content does not roll over.</p>
         </article>
+      </div>
+      </div>
+      <div class="view-art">
+      <p class="section-intro">A simple monthly rhythm, planned around your releases and shows. You know what is being shot, when it lands, and what it costs before the month starts.</p>
+      <figure class="photo-band">
+        <img src="assets/photo-counter.jpg" alt="A customer being handed their purchase at a Memphis business counter">
+      </figure>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">1</span>
+          <h3>Planned around your calendar</h3>
+          <p>We plan the month around your drops, shows, and studio time, then batch the shooting into focused days, so shoot time is spent shooting.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">2</span>
+          <h3>Edit and caption</h3>
+          <p>Every video/photo is finished end to end with captions written in your voice, then delivered to you ready to post.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">3</span>
+          <h3>Posted and managed</h3>
+          <p>With the management add-on, we post on the package rhythm and run the pages day to day: comments, DMs, and booking inquiries handled, so you can stay in the studio.</p>
+        </article>
+      </div>
       </div>
     </div>
   </section>
@@ -352,7 +513,7 @@
   </section>
 
   <!-- For Artists & Creators -->
-  <section class="block" id="creators">
+  <section class="block view-biz" id="creators">
     <div class="wrap">
       <p class="section-kicker">For Artists &amp; Creators</p>
       <h2>Your page is your brand. We run it like one.</h2>
@@ -536,11 +697,24 @@
     <div class="wrap">
       <div class="contact-box">
         <div>
+          <div class="view-biz">
           <p class="section-kicker" style="color: #9CC8F5;">Contact</p>
           <h2>Tell us about your business or brand</h2>
           <p>Book a free 15-minute intro call and we will talk through your business or brand, your pages, and which package fits. Prefer email? Send what you do, where your pages stand today, and which package looks closest.</p>
+          <div class="contact-actions">
           <a class="btn btn-primary" href="https://calendly.com/scalehousesocial/scalehouse-intro-call" target="_blank" rel="noopener">Book a free intro call</a>
           <a class="btn btn-ghost" href="mailto:jacob@scalehousesocial.com">Email jacob@scalehousesocial.com</a>
+          </div>
+          </div>
+          <div class="view-art">
+          <p class="section-kicker" style="color: #9CC8F5;">Contact</p>
+          <h2>Tell us about your page and your next move</h2>
+          <p>Book a free 15-minute intro call and we will talk through your page, your next release or show, and which package fits. Prefer email? Send where your page stands today, what you have coming up, and which package looks closest.</p>
+          <div class="contact-actions">
+          <a class="btn btn-primary" href="https://calendly.com/scalehousesocial/scalehouse-intro-call" target="_blank" rel="noopener">Book a free intro call</a>
+          <a class="btn btn-ghost" href="mailto:jacob@scalehousesocial.com">Email jacob@scalehousesocial.com</a>
+          </div>
+          </div>
         </div>
         <ul class="contact-list">
           <li>
@@ -586,6 +760,24 @@
     <p class="footer-fine">Memphis, Tennessee &middot; Content packages, page management, and paid advertising for local businesses and brands.</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  function setView(v) {
+    document.body.setAttribute('data-view', v);
+    document.querySelectorAll('.view-tab').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-setview') === v);
+    });
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', v === 'art' ? '#artists' : '#business');
+    }
+  }
+  document.querySelectorAll('[data-setview]').forEach(function (el) {
+    el.addEventListener('click', function () { setView(el.getAttribute('data-setview')); });
+  });
+  if (window.location.hash === '#artists') { setView('art'); }
+})();
+</script>
 
 </body>
 </html>
