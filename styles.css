@@ -416,6 +416,9 @@ section.block .contact-box h2 { color: #FFFFFF; margin-top: 0; }
   opacity: 0.20;
   pointer-events: none;
 }
+.hero.view-art::before {
+  background-image: url('assets/photo-hero-artist.jpg');
+}
 .hero::after {
   content: "";
   position: absolute;

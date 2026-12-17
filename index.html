@@ -596,7 +596,7 @@
         </article>
       </div>
       <p class="section-intro" style="margin-top: 22px;">Artist, rapper, or building a personal brand? <a href="https://calendly.com/scalehousesocial/scalehouse-intro-call" target="_blank" rel="noopener">Book a free intro call</a> and we will talk through what your page needs.</p>
-      <p style="margin-top: 6px;"><a class="btn btn-primary" href="#services" data-setview="art">See the Artists &amp; Creators side</a></p>
+      <p style="margin-top: 6px;"><a class="btn btn-primary" href="#services" data-setview="art" data-scrolltop="1">See the Artists &amp; Creators side</a></p>
     </div>
   </section>
 
@@ -869,7 +869,13 @@
     }
   }
   document.querySelectorAll('[data-setview]').forEach(function (el) {
-    el.addEventListener('click', function () { setView(el.getAttribute('data-setview')); });
+    el.addEventListener('click', function (e) {
+      setView(el.getAttribute('data-setview'));
+      if (el.hasAttribute('data-scrolltop')) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    });
   });
   if (window.location.hash === '#artists') { setView('art'); }
   // Keep the pill aligned once layout and fonts settle, and on resize.
