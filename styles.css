@@ -96,6 +96,8 @@ a { color: var(--blue-dark); }
   border-radius: 999px;
 }
 .main-nav a.nav-cta:hover { background: var(--blue-dark); color: #FFFFFF; }
+.main-nav a.nav-contact { background: transparent; border: 1px solid rgba(255,255,255,0.45); }
+.main-nav a.nav-contact:hover { background: rgba(255,255,255,0.12); color: #FFFFFF; }
 
 /* Hero */
 .hero {
@@ -401,6 +403,7 @@ section.block .contact-box h2 { color: #FFFFFF; margin-top: 0; }
   .addons, .about-grid, .contact-box { grid-template-columns: 1fr; }
   .hero h1 { font-size: 2rem; }
   .main-nav a:not(.nav-cta) { display: none; }
+  .main-nav { gap: 10px; }
   section.block { padding: 48px 0; }
   .proof-inner { text-align: left; }
 }
