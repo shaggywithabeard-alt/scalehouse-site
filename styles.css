@@ -150,6 +150,8 @@ a { color: var(--blue-dark); }
   text-align: center;
 }
 .proof-inner.two { grid-template-columns: repeat(2, 1fr); max-width: 780px; }
+.proof-inner.two .stat-num { white-space: nowrap; font-size: clamp(1.3rem, 6vw, 2.5rem); }
+#creators h2 { font-size: clamp(2rem, 6vw, 2.45rem); }
 .proof .stat-num {
   display: block;
   font-size: 2.5rem;
