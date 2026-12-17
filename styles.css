@@ -552,12 +552,35 @@ section.client.flip .client-visual { order: 2; }
 .btn-ghost { background: transparent; border: 1.5px solid rgba(255,255,255,.55); color: #fff; }
 .btn-ghost:hover { border-color: #fff; }
 
-/* Audience view tabs */
+/* Audience view tabs: gliding pill toggle */
 .view-tabs { background: var(--navy-deep); }
-.view-tabs-inner { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 20px; flex-wrap: wrap; }
+.view-tabs-inner { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 20px; flex-wrap: wrap; }
 .view-tabs-label { color: #9CC8F5; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
-.view-tab { font: inherit; font-weight: 600; font-size: 0.95rem; padding: 9px 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: transparent; color: #D7E4F7; cursor: pointer; }
-.view-tab.is-active { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+.view-switch { position: relative; display: inline-flex; gap: 2px; padding: 4px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; }
+.view-pill { position: absolute; left: 4px; top: 4px; width: 0; border-radius: 999px; background: var(--blue); transition: left 0.32s cubic-bezier(0.65, 0, 0.35, 1), width 0.32s cubic-bezier(0.65, 0, 0.35, 1); }
+.view-tab { position: relative; z-index: 1; font: inherit; font-weight: 600; font-size: 0.95rem; padding: 8px 18px; border-radius: 999px; border: none; background: transparent; color: #D7E4F7; cursor: pointer; transition: color 0.25s ease; }
+.view-tab.is-active { color: #FFFFFF; }
 body[data-view="art"] .view-biz { display: none !important; }
 body[data-view="biz"] .view-art { display: none !important; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+/* Magnetic CTA: button leans toward the cursor, label leans further */
+.btn-magnetic { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+.btn-magnetic .btn-label { display: inline-block; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+
+/* Work section skeleton handoff: logos shimmer in instead of popping in */
+.client-visual.skel { position: relative; overflow: hidden; }
+.client-visual.skel::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(100deg, #E9EEF6 35%, #F7FAFD 50%, #E9EEF6 65%); background-size: 220% 100%; animation: skel-shimmer 1.5s ease-in-out infinite; transition: opacity 0.6s ease; }
+.client-visual.skel img { position: relative; z-index: 1; opacity: 0; transform: translateY(8px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.client-visual.skel.is-in::before { opacity: 0; }
+.client-visual.skel.is-in img { opacity: 1; transform: translateY(0); }
+@keyframes skel-shimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+
+/* Reduced motion: no glide, no magnet, no shimmer */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .view-pill { transition: none; }
+  .btn-magnetic, .btn-magnetic .btn-label { transition: none; }
+  .client-visual.skel::before { animation: none; transition: none; }
+  .client-visual.skel img { transition: none; }
+}

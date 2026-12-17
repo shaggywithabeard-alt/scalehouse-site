@@ -127,8 +127,11 @@
 <div class="view-tabs">
   <div class="wrap view-tabs-inner">
     <span class="view-tabs-label">I am here for</span>
-    <button type="button" class="view-tab is-active" data-setview="biz">Businesses &amp; Brands</button>
-    <button type="button" class="view-tab" data-setview="art">Artists &amp; Creators</button>
+    <div class="view-switch">
+      <span class="view-pill" aria-hidden="true"></span>
+      <button type="button" class="view-tab is-active" data-setview="biz">Businesses &amp; Brands</button>
+      <button type="button" class="view-tab" data-setview="art">Artists &amp; Creators</button>
+    </div>
   </div>
 </div>
 
@@ -763,10 +766,50 @@
 
 <script>
 (function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pill = document.querySelector('.view-pill');
+  var pillTimer = null;
+
+  function placePill(btn, glide) {
+    if (!pill || !btn) { return; }
+    var targetLeft = btn.offsetLeft;
+    var targetWidth = btn.offsetWidth;
+    pill.style.top = btn.offsetTop + 'px';
+    pill.style.height = btn.offsetHeight + 'px';
+    if (!glide || reduceMotion) {
+      pill.style.transition = 'none';
+      pill.style.left = targetLeft + 'px';
+      pill.style.width = targetWidth + 'px';
+      pill.getBoundingClientRect();
+      pill.style.transition = '';
+      return;
+    }
+    var currentLeft = pill.offsetLeft;
+    var currentRight = currentLeft + pill.offsetWidth;
+    var targetRight = targetLeft + targetWidth;
+    var spanLeft = Math.min(currentLeft, targetLeft);
+    var spanRight = Math.max(currentRight, targetRight);
+    if (pillTimer) { clearTimeout(pillTimer); }
+    // Phase 1: stretch. The front edge races ahead to cover the target tab.
+    pill.style.left = spanLeft + 'px';
+    pill.style.width = (spanRight - spanLeft) + 'px';
+    // Phase 2: the back edge catches up and the pill settles on the target.
+    pillTimer = setTimeout(function () {
+      pill.style.left = targetLeft + 'px';
+      pill.style.width = targetWidth + 'px';
+    }, 130);
+  }
+
+  function activeTab() {
+    return document.querySelector('.view-tab.is-active');
+  }
+
   function setView(v) {
     document.body.setAttribute('data-view', v);
     document.querySelectorAll('.view-tab').forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-setview') === v);
+      var on = b.getAttribute('data-setview') === v;
+      b.classList.toggle('is-active', on);
+      if (on) { placePill(b, true); }
     });
     if (window.history && history.replaceState) {
       history.replaceState(null, '', v === 'art' ? '#artists' : '#business');
@@ -776,6 +819,70 @@
     el.addEventListener('click', function () { setView(el.getAttribute('data-setview')); });
   });
   if (window.location.hash === '#artists') { setView('art'); }
+  // Keep the pill aligned once layout and fonts settle, and on resize.
+  function snapPill() { placePill(activeTab(), false); }
+  window.addEventListener('load', snapPill);
+  window.addEventListener('resize', snapPill);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(snapPill); }
+  snapPill();
+
+  // Magnetic primary CTAs (fine pointers only): the button leans toward the
+  // cursor and its label leans a little further.
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll('a.btn.btn-primary').forEach(function (btn) {
+      if (btn.textContent.trim() !== 'Book a free intro call') { return; }
+      var label = document.createElement('span');
+      label.className = 'btn-label';
+      while (btn.firstChild) { label.appendChild(btn.firstChild); }
+      btn.appendChild(label);
+      btn.classList.add('btn-magnetic');
+      btn.addEventListener('pointermove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = 'translate(' + (dx * 0.22) + 'px,' + (dy * 0.28) + 'px)';
+        label.style.transform = 'translate(' + (dx * 0.10) + 'px,' + (dy * 0.12) + 'px)';
+      });
+      btn.addEventListener('pointerleave', function () {
+        btn.style.transform = '';
+        label.style.transform = '';
+      });
+    });
+  }
+
+  // Skeleton handoff for the Work section: client logos shimmer in once
+  // they have loaded and scrolled into view, instead of popping in hard.
+  document.querySelectorAll('.client-visual').forEach(function (visual) {
+    var img = visual.querySelector('img');
+    if (!img) { return; }
+    visual.classList.add('skel');
+    var loaded = img.complete && img.naturalWidth > 0;
+    var visible = false;
+    var revealed = false;
+    function reveal() {
+      if (revealed) { return; }
+      revealed = true;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { visual.classList.add('is-in'); });
+      });
+    }
+    function maybe() { if (loaded && visible) { reveal(); } }
+    img.addEventListener('load', function () { loaded = true; maybe(); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { visible = true; maybe(); io.disconnect(); }
+        });
+      }, { rootMargin: '120px' });
+      io.observe(visual);
+    } else {
+      visible = true;
+      maybe();
+    }
+    // Safety: never leave a logo stuck behind the skeleton.
+    setTimeout(reveal, 3500);
+  });
 })();
 </script>
 
