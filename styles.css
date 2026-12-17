@@ -94,6 +94,7 @@ a { color: var(--blue-dark); }
   color: #FFFFFF;
   padding: 9px 16px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 .main-nav a.nav-cta:hover { background: var(--blue-dark); color: #FFFFFF; }
 .main-nav a.nav-contact { background: transparent; border: 1px solid rgba(255,255,255,0.45); }
@@ -403,7 +404,9 @@ section.block .contact-box h2 { color: #FFFFFF; margin-top: 0; }
   .addons, .about-grid, .contact-box { grid-template-columns: 1fr; }
   .hero h1 { font-size: 2rem; }
   .main-nav a:not(.nav-cta) { display: none; }
-  .main-nav { gap: 10px; }
+  .header-inner { flex-wrap: wrap; }
+  .main-nav { width: 100%; gap: 10px; }
+  .main-nav a.nav-cta { flex: 1 1 0; text-align: center; padding: 10px 8px; }
   section.block { padding: 48px 0; }
   .proof-inner { text-align: left; }
 }
