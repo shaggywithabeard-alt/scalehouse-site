@@ -104,7 +104,7 @@ a { color: var(--blue-dark); }
 .hero {
   background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 70%);
   color: #FFFFFF;
-  padding: 72px 0 64px;
+  padding: 30px 0 36px;
 }
 .hero h1 {
   font-size: 2.6rem;
