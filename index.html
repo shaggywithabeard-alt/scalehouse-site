@@ -141,7 +141,19 @@
       <a class="nav-cta nav-contact" href="#contact">Contact</a>
       <a class="nav-cta" href="https://calendly.com/scalehousesocial/scalehouse-intro-call" target="_blank" rel="noopener">Book a Call</a>
     </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <span class="menu-btn-bars"><span></span><span></span><span></span></span>
+      <span class="menu-btn-label">Menu</span>
+    </button>
   </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#packages">Packages</a>
+    <a href="#how">How It Works</a>
+    <a href="#work">Work</a>
+    <a href="#services" data-setview="art">For Artists &amp; Creators</a>
+    <a href="#about">About</a>
+  </nav>
 </header>
 
 <div class="view-tabs">
@@ -952,6 +964,23 @@
     });
   });
   if (window.location.hash === '#artists') { setView('art'); }
+  // Mobile menu: the button opens the section links the phone header hides.
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', function () {
+      var open = mobileMenu.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        mobileMenu.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open menu');
+      });
+    });
+  }
   // Keep the pill aligned once layout and fonts settle, and on resize.
   function snapPill() { placePill(activeTab(), false); }
   window.addEventListener('load', snapPill);
